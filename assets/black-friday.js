@@ -34,7 +34,13 @@
      vem do sistema, no campo "campanha" de cada curso, e é desenhada pela
      home (cardHtml em index.html) com ou sem o tema ligado. */
 
-  var COOKIE = 'allaser_bf_preview';
+  /* O nome do cookie mudou em 30/11/2026, no fim da ALLBLACK, de
+     "allaser_bf_preview" para "allaser_bf_preview2". Foi de propósito:
+     assim toda prévia ligada durante a campanha deixa de valer de uma vez,
+     sem ninguém precisar entrar no painel para desligar. Para encerrar as
+     prévias de novo no futuro, basta trocar o nome outra vez — aqui e em
+     black-friday.html, que precisam ser iguais. */
+  var COOKIE = 'allaser_bf_preview2';
   var html = document.documentElement;
 
   /* ── 1. Decidir o modo (roda no <head>, antes do paint) ────────── */

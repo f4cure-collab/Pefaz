@@ -171,8 +171,9 @@
 <script>
 (function () {
   'use strict';
-  // Mesmo cookie que /assets/black-friday.js lê nas páginas do site.
-  var COOKIE = 'allaser_bf_preview';
+  // Mesmo cookie que /assets/black-friday.js lê nas páginas do site
+  // (o nome tem que ser igual nos dois; ver o comentário de lá).
+  var COOKIE = 'allaser_bf_preview2';
 
   function ligada() {
     return document.cookie.indexOf(COOKIE + '=1') !== -1;
