@@ -47,6 +47,12 @@ html[data-natal]{
   /* Estrelinha de quatro pontas, dourada (títulos de seção). */
   --natal-estrela:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d4a437' d='M12 0C12.900 6.600 16.500 10.900 24 12 16.500 13.100 12.900 17.400 12 24 11.100 17.400 7.500 13.100 0 12 7.500 10.900 11.100 6.600 12 0Z'/></svg>");
 
+  /* Fundo do catálogo: azulejo de 480×480 com motivos pequenos em traço fino
+     (estrelas, bolas, raminhos de pinheiro, presentes, pontinhos). Nenhum
+     motivo cruza a borda do azulejo, então a repetição não corta nada. Cada
+     motivo é um elemento posicionado por translate/rotate: dá para mexer à mão. */
+  --natal-padrao:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'><path transform='translate(58 52) rotate(0) scale(0.9) translate(-12 -12)' fill='%23d9ad45' opacity='0.5' d='M12 0C12.900 6.600 16.500 10.900 24 12 16.500 13.100 12.900 17.400 12 24 11.100 17.400 7.500 13.100 0 12 7.500 10.900 11.100 6.600 12 0Z'/><g transform='translate(188 78) rotate(-8)' fill='none' stroke='%23a8ba1e' stroke-width='1.400' stroke-linecap='round' opacity='0.55'><path d='M0 -12.4v-6'/><rect x='-2.400' y='-12.4' width='4.800' height='3.400' rx='.9'/><circle r='9'/><path d='M-5 -0.9a5 5 0 0 1 4 -4'/></g><g transform='translate(332 62) rotate(22)' fill='none' stroke='%237f9140' stroke-width='1.400' stroke-linecap='round' opacity='0.45'><path d='M0 15V-15'/><path d='M0 11l-7-6M0 11l7-6M0 5l-8-6M0 5l8-6M0-1l-7-6M0-1l7-6M0-7l-5-5M0-7l5-5'/></g><circle cx='424' cy='112' r='2.2' fill='%23e0525b' opacity='0.4'/><circle cx='30' cy='150' r='2.4' fill='%23a8ba1e' opacity='0.5'/><g transform='translate(112 176) rotate(-10) scale(1)' fill='none' stroke='%23e0525b' stroke-width='1.400' stroke-linejoin='round' stroke-linecap='round' opacity='0.4'><rect x='-8' y='-2.500' width='16' height='11.500' rx='1.200'/><rect x='-9.500' y='-7.500' width='19' height='5' rx='1.200'/><path d='M0-7.500V9'/><path d='M0-7.500c-2-5.500-7.500-4.500-5.500-1.200 1 1.600 3.500 1.200 5.500 1.200zm0 0c2-5.500 7.500-4.500 5.500-1.200-1 1.600-3.500 1.200-5.500 1.200z'/></g><path transform='translate(252 162) rotate(20) scale(0.6) translate(-12 -12)' fill='%23d9ad45' opacity='0.55' d='M12 0C12.900 6.600 16.500 10.900 24 12 16.500 13.100 12.900 17.400 12 24 11.100 17.400 7.500 13.100 0 12 7.500 10.900 11.100 6.600 12 0Z'/><g transform='translate(402 216) rotate(10)' fill='none' stroke='%23e0525b' stroke-width='1.400' stroke-linecap='round' opacity='0.42'><path d='M0 -11.9v-6'/><rect x='-2.400' y='-11.9' width='4.800' height='3.400' rx='.9'/><circle r='8.5'/><path d='M-4.7 -0.9a4.7 4.7 0 0 1 3.8 -3.8'/></g><g transform='translate(52 286) rotate(-24)' fill='none' stroke='%237f9140' stroke-width='1.400' stroke-linecap='round' opacity='0.45'><path d='M0 15V-15'/><path d='M0 11l-7-6M0 11l7-6M0 5l-8-6M0 5l8-6M0-1l-7-6M0-1l7-6M0-7l-5-5M0-7l5-5'/></g><path transform='translate(204 276) rotate(14) scale(1.1) translate(-12 -12)' fill='%23d9ad45' opacity='0.5' d='M12 0C12.900 6.600 16.500 10.900 24 12 16.500 13.100 12.900 17.400 12 24 11.100 17.400 7.500 13.100 0 12 7.500 10.900 11.100 6.600 12 0Z'/><circle cx='312' cy='250' r='2.6' fill='%23d9ad45' opacity='0.55'/><circle cx='452' cy='304' r='2' fill='%23d9ad45' opacity='0.5'/><circle cx='272' cy='344' r='2' fill='%23e0525b' opacity='0.4'/><g transform='translate(122 396) rotate(6)' fill='none' stroke='%23d9ad45' stroke-width='1.400' stroke-linecap='round' opacity='0.6'><path d='M0 -12.4v-6'/><rect x='-2.400' y='-12.4' width='4.800' height='3.400' rx='.9'/><circle r='9'/><path d='M-5 -0.9a5 5 0 0 1 4 -4'/></g><g transform='translate(342 366) rotate(12) scale(0.9)' fill='none' stroke='%23e0525b' stroke-width='1.400' stroke-linejoin='round' stroke-linecap='round' opacity='0.4'><rect x='-8' y='-2.500' width='16' height='11.500' rx='1.200'/><rect x='-9.500' y='-7.500' width='19' height='5' rx='1.200'/><path d='M0-7.500V9'/><path d='M0-7.500c-2-5.500-7.500-4.500-5.500-1.200 1 1.600 3.500 1.200 5.500 1.200zm0 0c2-5.500 7.500-4.500 5.500-1.200-1 1.600-3.500 1.200-5.500 1.200z'/></g><path transform='translate(438 404) rotate(8) scale(0.7) translate(-12 -12)' fill='%23d9ad45' opacity='0.5' d='M12 0C12.900 6.600 16.500 10.900 24 12 16.500 13.100 12.900 17.400 12 24 11.100 17.400 7.500 13.100 0 12 7.500 10.900 11.100 6.600 12 0Z'/><g transform='translate(242 424) rotate(34)' fill='none' stroke='%237f9140' stroke-width='1.400' stroke-linecap='round' opacity='0.45'><path d='M0 15V-15'/><path d='M0 11l-7-6M0 11l7-6M0 5l-8-6M0 5l8-6M0-1l-7-6M0-1l7-6M0-7l-5-5M0-7l5-5'/></g><circle cx='162' cy='452' r='2.2' fill='%23a8ba1e' opacity='0.5'/></svg>");
+
   /* Três bolas penduradas por fios dourados: lima, vermelha e pérola. */
   --natal-bolas:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><defs><radialGradient id='a' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='%23f4fb9e'/><stop offset='.45' stop-color='%23c9dc44'/><stop offset='1' stop-color='%238d9e1b'/></radialGradient><radialGradient id='b' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='%23ff8589'/><stop offset='.45' stop-color='%23cf2a35'/><stop offset='1' stop-color='%238c1018'/></radialGradient><radialGradient id='c' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='%23fffef7'/><stop offset='.5' stop-color='%23f2e5c4'/><stop offset='1' stop-color='%23c9ad76'/></radialGradient></defs><g stroke='%23c8aa5e' stroke-width='1.1'><line x1='28' y1='0' x2='28' y2='47'/><line x1='74' y1='0' x2='74' y2='85'/><line x1='116' y1='0' x2='116' y2='33'/></g><g fill='%23c9a64f'><rect x='24.500' y='45' width='7' height='5.500' rx='1.3'/><rect x='70' y='83' width='8' height='6.500' rx='1.500'/><rect x='113' y='31' width='6' height='5' rx='1.2'/></g><circle cx='28' cy='65' r='16' fill='url(%23a)'/><circle cx='74' cy='108' r='20' fill='url(%23b)'/><circle cx='116' cy='47' r='12.500' fill='url(%23c)'/><g fill='%23fff' opacity='.5'><ellipse cx='22' cy='58' rx='2.600' ry='4.600' transform='rotate(28 22 58)'/><ellipse cx='66.500' cy='99' rx='3.200' ry='5.600' transform='rotate(28 66.500 99)'/><ellipse cx='111.500' cy='41.500' rx='2' ry='3.600' transform='rotate(28 111.500 41.500)'/></g></svg>");
 }
@@ -362,6 +368,38 @@ html[data-natal] #main-content.news::before,
 html[data-natal] #main-content:has(> .article-hero)::before{ display:none }
 @media (max-width:900px){
   html[data-natal]:not([data-natal-home]) #main-content::before{ width:78px; height:78px; right:10px }
+}
+
+/* Fundo do catálogo (home): em vez de branco liso, pequenos motivos de Natal
+   bem claros, que não brigam com o texto dos cursos. As duas faixas brancas
+   por cima (no topo e na base) fazem o padrão surgir e sumir aos poucos, sem
+   cortar um motivo na borda da seção. O filtro lateral e o aviso do presente
+   são cartões opacos e ficam por cima. */
+html[data-natal] .home-cursos{
+  background:
+    linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 100%) 0 0 / 100% 110px no-repeat,
+    linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 100%) 0 100% / 100% 170px no-repeat,
+    var(--natal-padrao) 50% 0 / 480px 480px repeat,
+    #fff;
+}
+/* O padrão não passa por baixo de texto: cada cartão de curso (capa + nome
+   + descrição) vira uma peça branca opaca, e os títulos de categoria ganham
+   um halo branco. Os motivos aparecem em volta — nas margens, entre as
+   seções e nos vãos —, como papel de presente atrás dos cartões. */
+html[data-natal] .home-cursos .course-card{ background:#fff; box-shadow:0 0 8px 6px #fff }
+html[data-natal] .cursos-results__header > *{
+  align-self:flex-start; background:#fff; box-shadow:0 0 9px 7px #fff;
+}
+/* Atrás do título do catálogo o branco volta (um clarão oval que some nas
+   bordas): o padrão fica nas laterais e não passa por baixo do título. */
+html[data-natal] .home-cursos__head{
+  background:radial-gradient(ellipse 36% 78% at 50% 50%,#fff 0,#fff 58%,rgba(255,255,255,0) 100%);
+}
+@media (max-width:700px){
+  html[data-natal] .home-cursos{ background-size:100% 90px, 100% 140px, 380px 380px, auto }
+  html[data-natal] .home-cursos__head{
+    background:radial-gradient(ellipse 60% 78% at 50% 50%,#fff 0,#fff 62%,rgba(255,255,255,0) 100%);
+  }
 }
 
 /* Rodapé: o mesmo cordão de luzes, aceso sobre o fundo escuro. */
