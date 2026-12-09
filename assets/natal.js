@@ -32,7 +32,7 @@
      A CHAVE. É a única linha que muda para o Natal entrar no ar
      para todo mundo.
      ─────────────────────────────────────────────────────────────── */
-  var ATIVO = false;
+  var ATIVO = true;
 
   /* Faixa do topo: "Presente de Natal: compre qualquer curso e ganhe
      +6 meses de acesso · Ver cursos". No celular o miolo e o convite somem
