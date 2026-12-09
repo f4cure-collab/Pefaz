@@ -635,6 +635,8 @@ window.addEventListener('load', function () {
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=885615589651085&ev=PageView&noscript=1"/></noscript>
 <!-- Tema ALLBLACK (Black Friday) — liga/desliga em assets/black-friday.js -->
 <script src="/assets/black-friday.js"></script>
+<!-- Tema de Natal — liga/desliga em assets/natal.js -->
+<script src="/assets/natal.js"></script>
 </head>
 <body>
 <!-- Cabeçalho injetado por components.js -->
@@ -659,6 +661,29 @@ window.addEventListener('load', function () {
       <p class="bf-hero__sub">Os <strong>maiores descontos</strong> em cursos de laserterapia você encontra aqui.</p>
       <a href="/index#cursos-home" class="bf-hero__btn">
         Ver cursos em oferta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HERO DE NATAL — só aparece com o tema de Natal ligado (assets/natal.js).
+     Com o tema desligado fica oculta pelo atributo hidden e quem vale é a
+     hero normal, logo abaixo. O fundo é o cenário com a árvore (sem pessoas);
+     a fotografia é a original, com fundo transparente, composta por cima. -->
+<section class="natal-hero" hidden>
+  <img class="natal-hero__person" src="/assets/images/natal/natal-daiane.webp" alt="Profa. Dra. Daiane T Meneguzzo" width="757" height="1200" loading="lazy" decoding="async">
+  <div class="natal-hero__inner">
+    <div class="natal-hero__text">
+      <p class="natal-hero__kicker">Natal Allaser</p>
+      <h1 class="natal-hero__title">Um Natal<br><span>cheio de luz.</span></h1>
+      <p class="natal-hero__sub">Que a luz do conhecimento continue nos conectando.</p>
+      <div class="natal-hero__gift">
+        <p><strong>Seu presente de Natal: +6 meses de acesso</strong>
+        Compre qualquer curso e estude por 1 ano e meio, em vez de 1 ano.</p>
+      </div>
+      <a href="/index#cursos-home" class="natal-hero__btn">
+        Escolher meu curso
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -747,6 +772,8 @@ window.addEventListener('load', function () {
     <div class="section-eyebrow">Nossos Cursos</div>
     <h2 class="section-title">Catálogo completo</h2>
     <p class="section-sub">Conheça todos os cursos, masterclasses e protocolos da Allaser.</p>
+    <!-- Aviso do presente de Natal: oculto; só o tema de Natal (assets/natal.js) mostra. -->
+    <p class="natal-presente natal-presente--catalogo" hidden><span><strong>Presente de Natal:</strong> todo curso comprado agora vem com <strong>+6 meses de acesso</strong>. É 1 ano e meio para estudar, em vez de 1 ano.</span></p>
   </div>
 
   <div class="cursos-explorer">

@@ -73,6 +73,8 @@
 </style>
 <!-- Tema ALLBLACK (Black Friday) — liga/desliga em assets/black-friday.js -->
 <script src="/assets/black-friday.js"></script>
+<!-- Tema de Natal — liga/desliga em assets/natal.js -->
+<script src="/assets/natal.js"></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -154,6 +156,8 @@
       + '<div class="summary-row"><span>Subtotal</span><span>' + fmt(cart.subtotal) + '</span></div>'
       + (cart.discount > 0 ? '<div class="summary-row summary-row--discount"><span>Desconto</span><span>− ' + fmt(cart.discount) + '</span></div>' : '')
       + '<div class="summary-total"><span class="summary-total__label">Total</span><span class="summary-total__val">' + fmt(cart.total) + '</span></div>'
+      // Aviso do presente de Natal: nasce oculto; só o tema de Natal (assets/natal.js) mostra.
+      + '<p class="natal-presente natal-presente--carrinho" hidden><span><strong>Presente de Natal:</strong> os cursos desta compra ganham <strong>+6 meses de acesso</strong>.</span></p>'
       + '<button type="button" class="checkout-btn" id="checkoutBtn">'
       +   'Finalizar compra'
       +   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'

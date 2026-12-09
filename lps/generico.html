@@ -129,6 +129,8 @@ body{background:var(--gray-50);font-family:'Plus Jakarta Sans',sans-serif;color:
 <!-- Tema ALLBLACK (Black Friday) — liga/desliga em assets/black-friday.js.
      Esta é a página de produto do catálogo, não uma LP de campanha: por isso entra no tema. -->
 <script src="/assets/black-friday.js"></script>
+<!-- Tema de Natal — liga/desliga em assets/natal.js -->
+<script src="/assets/natal.js"></script>
 </head>
 <body>
 
@@ -279,6 +281,13 @@ function initLpGenerica(vitrine) {
     }
   }
 
+  // Aviso do presente de Natal (tema em assets/natal.js): nasce oculto e só o
+  // CSS do tema o mostra. Só em curso pago que dá para comprar pelo site; quem
+  // já tem o curso não vê (CSS .lp-hero.is-owned).
+  var natalHtml = (!curso.gratuito && productSlug)
+    ? '<p class="natal-presente natal-presente--produto" hidden><span><strong>Presente de Natal:</strong> comprando agora, você ganha <strong>+6 meses de acesso</strong> a este curso.</span></p>'
+    : '';
+
   document.getElementById('lpContent').innerHTML =
     '<section class="lp-hero">' +
       '<div class="lp-hero__banner-wrap"><img class="lp-hero__banner" src="' + esc(thumb) + '" alt="' + esc(curso.nome) + '">' + faixaHtml + '</div>' +
@@ -288,6 +297,7 @@ function initLpGenerica(vitrine) {
         (d.subtitulo ? '<p class="lp-subtitle">' + esc(d.subtitulo) + '</p>' : (curso.desc ? '<p class="lp-subtitle">' + esc(curso.desc) + '</p>' : '')) +
         (metaHtml ? '<div class="lp-meta">' + metaHtml + '</div>' : '') +
         ctaBtnHtml +
+        natalHtml +
       '</div>' +
     '</section>' +
     ((d.sobre_html || d.sobre) ? '<section class="lp-section"><div class="lp-section__eyebrow">Sobre o curso</div><h2 class="lp-section__title">O que você vai encontrar</h2>' + (d.sobre_html ? d.sobre_html : '<p class="lp-section__text">' + esc(d.sobre) + '</p>') + '</section>' : '') +

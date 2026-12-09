@@ -293,6 +293,20 @@ Labels usadas: `page` (pendente), `bug`, `backend`, `admin`, `priority:high`, `e
 - **Não verificado em localhost**: o formulário da RD Station dos posts (70 páginas) no tema escuro — ele só renderiza no domínio real.
 - Fim da campanha: `ATIVO = false` basta. Remoção completa = apagar `assets/black-friday.*`, `assets/images/black-friday/`, `black-friday.html`, a linha de script das páginas e o bloco `.bf-hero` da home.
 
+## Tema de Natal (09/12/2026)
+
+- Mesmo esquema da ALLBLACK: **é uma chave**, não uma cópia do site. `ATIVO` em `assets/natal.js` liga/desliga para o público. **Nasceu desligado (`false`)**: está no ar só em modo prévia, esperando o Facure aprovar e o sistema estar dando o bônus (ver "o presente", abaixo).
+- **O Natal é claro**: não mexe nas cores do site. É uma camada por cima — faixa verde no topo com o presente, hero de Natal na home, cordão de luzes sob o header, estrelinhas douradas nos títulos de seção (`.section-eyebrow`), três bolas penduradas no canto de cima das páginas internas, luzes no rodapé e os avisos do bônus. Identidade tirada das capas em `materiais/Capas de Natal - Allaser` (fora do repo): marfim, oliva/lima, dourado, vermelho só como detalhe. **Sem neve e sem Papai Noel.** O pedido foi "bem de leve, nada poluído": não acrescentar enfeite sem ele pedir.
+- **O presente**: quem compra qualquer curso no Natal ganha **+6 meses de acesso** (1 ano e meio em vez de 1 ano). O site **só avisa** — na faixa do topo, na hero, acima do catálogo, na página do curso (`lps/generico.html`, só curso pago e que a pessoa ainda não tem) e no resumo do carrinho. **Quem dá o prazo maior é o sistema** (`cursos.allaser.com.br`); não ligar `ATIVO` antes de o sistema estar dando o bônus e desligar quando ele parar. Não há data de fim no site.
+- **Prévia**: `/natal` é o painel (um botão liga/desliga o tema só naquele navegador, cookie `allaser_natal_preview`, 30 dias). `?natal=on` / `?natal=off` em qualquer página fazem o mesmo. `noindex`, fora do sitemap. Para derrubar de uma vez as prévias que ficarem ligadas depois do Natal: trocar o nome do cookie em `natal.js` e `natal.html` (foi o que se fez no fim da Black).
+- **Escopo**: as mesmas 98 páginas da ALLBLACK (cada uma tem `<script src="/assets/natal.js"></script>` logo depois da linha do `black-friday.js`). LPs de campanha e `oferta.html` ficam de fora. **Página nova precisa das duas linhas.** O `scripts/generate-blog.js` não põe nenhuma delas: se o blog for regerado, reaplicar.
+- O script é síncrono no `<head>`, põe `data-natal` (`live` | `preview`) no `<html>` e é ele que pede `assets/natal.css` — só com o tema ligado. Todo o CSS é prefixado por `html[data-natal]`. Se a Black estiver ligada, o Natal não entra (`data-bf` ganha).
+- **Elementos que já estão no HTML com `hidden`** e só o CSS do tema mostra: `<section class="natal-hero">` na home e os parágrafos `.natal-presente` (home, `lps/generico.html`, `carrinho.html`). Com o tema desligado ninguém os vê.
+- **Hero**: fundo = cenário com a árvore das capas (`assets/images/natal/natal-hero-bg.webp` e `-mobile.webp`, cópias dos "FUNDO-NATAL-…-SEM-TEXTO", sem pessoas). A foto é a original (2024-03-22-allaser-107) com a máscara de transparência que já existia — só recorte da margem e escala (`natal-daiane.webp`). Regras de imagem do `AGENTS.md` valem aqui.
+- A faixa do topo é fixa: `--natal-bar-h` (medido pelo JS) desloca o header e tudo que é sticky, com os mesmos ajustes da Black. O cordão de luzes é `::before`/`::after` do `.header`; some nas páginas que têm barra colada no header (abas do Sobre o Laser, leitor da revista).
+- **Marco do site sem campanha nenhuma**: tag `site-normal-antes-do-natal` (commit `2826646`). É referência, não é para restaurar por cima: voltar ao normal = `ATIVO = false` + push.
+- Fim do Natal: `ATIVO = false` basta. Remoção completa = apagar `assets/natal.*`, `assets/images/natal/`, `natal.html`, a linha de script das páginas, o bloco `.natal-hero` da home e os três `.natal-presente`.
+
 ## Pra Claude começando agora
 
 Quando entrar no projeto, faz isto:

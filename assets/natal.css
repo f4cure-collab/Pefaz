@@ -1,0 +1,405 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   NATAL ALLASER — tema de Natal (claro)
+
+   Só é baixado com o tema ligado: quem pede esta folha é assets/natal.js.
+   Tudo aqui é prefixado por html[data-natal]; nada muda as cores do site.
+   O Natal é uma camada por cima: faixa do presente, hero com a árvore,
+   cordão de luzes, pequenos enfeites e os avisos do bônus de acesso.
+
+   Identidade: a mesma das capas de Natal (materiais/Capas de Natal) —
+   fundo marfim, verde-oliva e lima da marca, dourado champagne e o
+   vermelho só como detalhe. Sem neve, sem Papai Noel.
+
+   Índice
+     1. Tokens
+     2. Faixa do presente no topo (fixa)
+     3. O que gruda abaixo do header desce junto com a faixa
+     4. Cordão de luzes sob o header
+     5. Hero de Natal (home)
+     6. Avisos do presente (catálogo, página do curso, carrinho)
+     7. Enfeites espalhados (títulos, bolas penduradas, rodapé)
+     8. Etiqueta de prévia
+     9. Movimento reduzido
+═══════════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────────────────
+   1. TOKENS
+   ─────────────────────────────────────────────────────────────── */
+html[data-natal]{
+  --natal-marfim:#fbeadb;      /* cor do cenário das capas */
+  --natal-creme:#fff8ec;
+  --natal-pinho:#1f4a2c;       /* verde da árvore, escuro */
+  --natal-oliva:#73821d;       /* o verde do "cheio de luz." das capas */
+  --natal-vermelho:#c3212b;
+  --natal-ouro:#d4a437;
+  --natal-tinta:#17211d;
+  --natal-bar-h:38px;          /* altura real é medida pelo natal.js */
+
+  /* Caixa de presente — ícone dos avisos (o mesmo desenho da faixa). */
+  --natal-ico-presente:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23c3212b' d='M3.5 11h17v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z'/><rect x='2' y='7' width='20' height='5' rx='1.3' fill='%23d9363f'/><rect x='10.6' y='7' width='2.8' height='15' fill='%23f6dc9a'/><path fill='none' stroke='%23f6dc9a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M12 7C10.5 3.2 6.2 3 6.6 5.6 7 7.6 10 7 12 7zm0 0c1.5-3.8 5.800-4 5.400-1.400C17 7.600 14 7 12 7z'/></svg>");
+
+  /* Cordão de luzes: fio em ondas com uma lâmpada no fundo de cada onda
+     (lima, vermelho, dourado, pérola). Azulejo de 200×24 que se repete. */
+  --natal-cordao:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='24' viewBox='0 0 200 24'><path d='M0 2Q25 14 50 2T100 2T150 2T200 2' fill='none' stroke='%23566b3c' stroke-width='1.2' stroke-linecap='round'/><g fill='%2344552f'><rect x='23.300' y='7.400' width='3.400' height='3.200' rx='.7'/><rect x='73.300' y='7.400' width='3.400' height='3.200' rx='.7'/><rect x='123.300' y='7.400' width='3.400' height='3.200' rx='.7'/><rect x='173.300' y='7.400' width='3.400' height='3.200' rx='.7'/></g><ellipse cx='25' cy='14.800' rx='3.500' ry='4.800' fill='%23c9dc44'/><ellipse cx='75' cy='14.800' rx='3.500' ry='4.800' fill='%23d2303a'/><ellipse cx='125' cy='14.800' rx='3.500' ry='4.800' fill='%23f0c04e'/><ellipse cx='175' cy='14.800' rx='3.500' ry='4.800' fill='%23fff3d6' stroke='%23dcc893' stroke-width='.7'/><g fill='%23fff' opacity='.6'><ellipse cx='23.900' cy='13.200' rx='.9' ry='1.500'/><ellipse cx='73.900' cy='13.200' rx='.9' ry='1.500'/><ellipse cx='123.900' cy='13.200' rx='.9' ry='1.500'/><ellipse cx='173.900' cy='13.200' rx='.9' ry='1.500'/></g></svg>");
+  /* O brilho em volta de cada lâmpada, numa camada separada (é ela que pisca). */
+  --natal-brilho:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='30' viewBox='0 0 200 30'><defs><radialGradient id='a'><stop offset='0' stop-color='%23c9dc44' stop-opacity='.55'/><stop offset='1' stop-color='%23c9dc44' stop-opacity='0'/></radialGradient><radialGradient id='b'><stop offset='0' stop-color='%23e0323c' stop-opacity='.5'/><stop offset='1' stop-color='%23e0323c' stop-opacity='0'/></radialGradient><radialGradient id='c'><stop offset='0' stop-color='%23f5c451' stop-opacity='.6'/><stop offset='1' stop-color='%23f5c451' stop-opacity='0'/></radialGradient><radialGradient id='d'><stop offset='0' stop-color='%23ffe9b0' stop-opacity='.6'/><stop offset='1' stop-color='%23ffe9b0' stop-opacity='0'/></radialGradient></defs><circle cx='25' cy='15' r='12' fill='url(%23a)'/><circle cx='75' cy='15' r='12' fill='url(%23b)'/><circle cx='125' cy='15' r='12' fill='url(%23c)'/><circle cx='175' cy='15' r='12' fill='url(%23d)'/></svg>");
+
+  /* Estrelinha de quatro pontas, dourada (títulos de seção). */
+  --natal-estrela:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d4a437' d='M12 0C12.900 6.600 16.500 10.900 24 12 16.500 13.100 12.900 17.400 12 24 11.100 17.400 7.500 13.100 0 12 7.500 10.900 11.100 6.600 12 0Z'/></svg>");
+
+  /* Três bolas penduradas por fios dourados: lima, vermelha e pérola. */
+  --natal-bolas:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><defs><radialGradient id='a' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='%23f4fb9e'/><stop offset='.45' stop-color='%23c9dc44'/><stop offset='1' stop-color='%238d9e1b'/></radialGradient><radialGradient id='b' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='%23ff8589'/><stop offset='.45' stop-color='%23cf2a35'/><stop offset='1' stop-color='%238c1018'/></radialGradient><radialGradient id='c' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='%23fffef7'/><stop offset='.5' stop-color='%23f2e5c4'/><stop offset='1' stop-color='%23c9ad76'/></radialGradient></defs><g stroke='%23c8aa5e' stroke-width='1.1'><line x1='28' y1='0' x2='28' y2='47'/><line x1='74' y1='0' x2='74' y2='85'/><line x1='116' y1='0' x2='116' y2='33'/></g><g fill='%23c9a64f'><rect x='24.500' y='45' width='7' height='5.500' rx='1.3'/><rect x='70' y='83' width='8' height='6.500' rx='1.500'/><rect x='113' y='31' width='6' height='5' rx='1.2'/></g><circle cx='28' cy='65' r='16' fill='url(%23a)'/><circle cx='74' cy='108' r='20' fill='url(%23b)'/><circle cx='116' cy='47' r='12.500' fill='url(%23c)'/><g fill='%23fff' opacity='.5'><ellipse cx='22' cy='58' rx='2.600' ry='4.600' transform='rotate(28 22 58)'/><ellipse cx='66.500' cy='99' rx='3.200' ry='5.600' transform='rotate(28 66.500 99)'/><ellipse cx='111.500' cy='41.500' rx='2' ry='3.600' transform='rotate(28 111.500 41.500)'/></g></svg>");
+}
+
+/* ───────────────────────────────────────────────────────────────
+   2. FAIXA DO PRESENTE NO TOPO
+   Fica presa no topo na rolagem; o header gruda logo abaixo dela.
+   z-index 1000, igual ao do header: os modais (1000, depois no HTML) e
+   o menu do celular (1050) continuam passando por cima.
+   ─────────────────────────────────────────────────────────────── */
+.natal-bar{ display:none }
+html[data-natal] .natal-bar{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  position:sticky; top:0; z-index:1000;
+  min-height:38px; padding:7px 16px;
+  background:linear-gradient(90deg,#17391f 0%,var(--natal-pinho) 50%,#17391f 100%);
+  color:#f4f1e4; text-align:center; text-decoration:none;
+  font-family:'Outfit',sans-serif; font-size:.86rem; font-weight:500; line-height:1.3;
+}
+html[data-natal] .natal-bar__ico{ width:20px; height:20px; flex:none }
+html[data-natal] .natal-bar b{ font-weight:700; color:#fff }
+html[data-natal] .natal-bar strong{
+  display:inline-block; font-weight:800; color:var(--natal-tinta);
+  background:var(--lime); padding:1px 10px; border-radius:999px; white-space:nowrap;
+}
+/* A faixa inteira é um link para o catálogo; "Ver cursos" é só o convite. */
+html[data-natal] .natal-bar__link{
+  flex:none; color:#fff; font-weight:700; font-size:.8rem;
+  text-decoration:underline; text-underline-offset:3px; margin-left:4px;
+}
+html[data-natal] .natal-bar:hover .natal-bar__link{ color:var(--lime) }
+html[data-natal] .natal-bar:focus-visible{ outline:2px solid #fff; outline-offset:-3px }
+@media (max-width:700px){
+  html[data-natal] .natal-bar{ font-size:.78rem; gap:8px; padding:7px 10px }
+  html[data-natal] .natal-bar__ico{ width:18px; height:18px }
+  html[data-natal] .natal-bar__longo,
+  html[data-natal] .natal-bar__link{ display:none }
+}
+@media (max-width:360px){
+  html[data-natal] .natal-bar{ font-size:.72rem }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   3. O QUE GRUDA ABAIXO DO HEADER DESCE JUNTO COM A FAIXA
+   Mesmos ajustes do tema ALLBLACK, que também tinha faixa fixa.
+   ─────────────────────────────────────────────────────────────── */
+html[data-natal] .header{ top:var(--natal-bar-h) }
+/* Qualquer âncora (#secao) para no lugar de sempre, descontada a faixa.
+   Vem ANTES das regras específicas, que ganham por ordem. */
+html[data-natal] [id]{ scroll-margin-top:var(--natal-bar-h) }
+html[data-natal] .cursos-filter,
+html[data-natal] .cart-summary{ top:calc(88px + var(--natal-bar-h)) }
+html[data-natal] #cursos-home{ scroll-margin-top:calc(22px + var(--natal-bar-h)) }
+/* Ao clicar numa categoria, a home rola até o topo desta caixa descontando
+   80px fixos do header. Subir o topo da caixa pela altura da faixa (margem
+   negativa) e devolver o espaço por dentro (padding) faz a rolagem parar no
+   lugar certo sem tocar no script da home. Visualmente nada muda. */
+html[data-natal] #homeCursosResults{
+  margin-top:calc(-1 * var(--natal-bar-h)); padding-top:var(--natal-bar-h);
+}
+html[data-natal] .blog-sidebar{ top:calc(84px + var(--natal-bar-h)) }
+html[data-natal] .buscador-wrap .mpnl{ top:calc(88px + var(--natal-bar-h)) }
+html[data-natal] .news-toolbar{ top:calc(68px + var(--natal-bar-h)) }
+html[data-natal] .news-reader{ scroll-margin-top:calc(80px + var(--natal-bar-h)) }
+@media (max-width:760px){
+  html[data-natal] .news-toolbar{ top:calc(60px + var(--natal-bar-h)) }
+  html[data-natal] .news-reader{ scroll-margin-top:calc(66px + var(--natal-bar-h)) }
+}
+/* Sobre o Laser: a subnavegação gruda a 68px e o script da página calcula
+   as âncoras somando "altura do header + altura da subnavegação". Uma borda
+   transparente da altura da faixa por cima dela (e a mesma subida, para não
+   abrir espaço) resolve sem mexer no script. */
+html[data-natal] .sl-subnav{
+  border-top:var(--natal-bar-h) solid transparent;
+  margin-top:calc(-1 * var(--natal-bar-h));
+  background-clip:padding-box;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   4. CORDÃO DE LUZES SOB O HEADER
+   Acompanha o header (que é fixo na rolagem): em qualquer ponto de
+   qualquer página há um detalhe de Natal à vista. Não recebe clique.
+   Duas camadas: as lâmpadas, e o brilho em volta delas, que respira.
+   ─────────────────────────────────────────────────────────────── */
+html[data-natal] .header::before,
+html[data-natal] .header::after{
+  content:''; position:absolute; left:0; right:0; top:100%;
+  pointer-events:none; background-repeat:repeat-x; background-position:50% 0;
+}
+html[data-natal] .header::after{ height:29px; background-image:var(--natal-cordao); background-size:240px 29px }
+html[data-natal] .header::before{
+  height:36px; margin-top:-2px; background-image:var(--natal-brilho); background-size:240px 36px;
+  animation:natalPisca 3.2s ease-in-out infinite;
+}
+@keyframes natalPisca{
+  0%,100%{ opacity:.45 }
+  50%{ opacity:1 }
+}
+/* Onde há uma barra colada logo abaixo do header (abas do Sobre o Laser,
+   barra do leitor da revista), o cordão cairia em cima dela. */
+html[data-natal]:has(.sl-subnav) .header::before,
+html[data-natal]:has(.sl-subnav) .header::after,
+html[data-natal]:has(.news-toolbar) .header::before,
+html[data-natal]:has(.news-toolbar) .header::after{ display:none }
+@media (max-width:700px){
+  html[data-natal] .header::after{ height:19px; background-size:160px 19px }
+  html[data-natal] .header::before{ height:24px; background-size:160px 24px }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   5. HERO DE NATAL (home)
+   A hero normal sai inteira e entra esta, que já está no HTML da home
+   com o atributo hidden. O fundo é o cenário com a árvore das capas de
+   Natal (sem pessoas); a fotografia da Profa. Dra. Daiane T Meneguzzo é
+   a original, com fundo transparente, composta por cima — sem filtro e
+   sem camada sobre ela, só escala proporcional e posição.
+   ─────────────────────────────────────────────────────────────── */
+.natal-hero{ display:none }
+html[data-natal] .hero{ display:none }
+
+html[data-natal] .natal-hero{
+  display:block; position:relative; overflow:hidden; isolation:isolate;
+  min-height:580px; height:calc(100vh - 238px); max-height:720px;
+  padding:0;                    /* anula o "section{padding}" global do site */
+  /* Ancorado em cima e à direita: a estrela e a árvore nunca são cortadas;
+     o que sobra da imagem some por baixo, atrás do cartão de números. */
+  background:var(--natal-marfim) url(/assets/images/natal/natal-hero-bg.webp) 100% 0 / cover no-repeat;
+}
+/* Funde a base com o branco da página. Fica ATRÁS da fotografia. */
+html[data-natal] .natal-hero::after{
+  content:''; position:absolute; left:0; right:0; bottom:0; height:130px;
+  background:linear-gradient(180deg,rgba(255,255,255,0),#fff);
+  z-index:0; pointer-events:none;
+}
+html[data-natal] .natal-hero__person{
+  position:absolute; z-index:1; bottom:0; left:66%;
+  height:93%; width:auto; max-width:none;
+  transform:translateX(-50%);
+  pointer-events:none; user-select:none; filter:none;
+}
+html[data-natal] .natal-hero__inner{
+  position:relative; z-index:2;
+  max-width:1260px; height:100%; min-height:inherit; margin:0 auto;
+  padding:36px 32px 100px;
+  display:flex; align-items:center;
+}
+html[data-natal] .natal-hero__text{
+  max-width:520px;
+  animation:natalHeroIn .9s cubic-bezier(.16,1,.3,1) both;
+}
+html[data-natal] .natal-hero__kicker{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:'Outfit',sans-serif; font-weight:700;
+  font-size:.74rem; line-height:1.3; letter-spacing:.2em; text-transform:uppercase;
+  color:#8a2029; margin:0 0 16px;
+}
+html[data-natal] .natal-hero__kicker::before,
+html[data-natal] .natal-hero__kicker::after{
+  content:''; flex:none; width:13px; height:13px;
+  background:var(--natal-estrela) center/contain no-repeat;
+}
+html[data-natal] .natal-hero__title{
+  font-family:'Outfit',sans-serif; font-weight:800;
+  font-size:clamp(42px,5.6vw,80px); line-height:1.0; letter-spacing:-.04em;
+  color:var(--natal-tinta); margin:0 0 18px;
+}
+html[data-natal] .natal-hero__title span{ color:var(--natal-oliva) }
+html[data-natal] .natal-hero__sub{
+  max-width:340px; margin:0 0 24px; text-wrap:balance;
+  font-size:clamp(1rem,1.3vw,1.16rem); line-height:1.5; color:#4d5949;
+}
+html[data-natal] .natal-hero__gift{
+  display:flex; align-items:center; gap:14px;
+  max-width:470px; margin:0 0 24px; padding:13px 18px 13px 13px;
+  background:rgba(255,253,248,.94); border:1px solid rgba(195,33,43,.2);
+  border-radius:18px; box-shadow:0 12px 36px rgba(122,84,30,.13);
+}
+html[data-natal] .natal-hero__gift::before{
+  content:''; flex:none; width:48px; height:48px; border-radius:14px;
+  background:#fdeae7 var(--natal-ico-presente) center/27px no-repeat;
+}
+html[data-natal] .natal-hero__gift p{ margin:0; font-size:.9rem; line-height:1.45; color:#4d5949 }
+html[data-natal] .natal-hero__gift strong{
+  display:block; margin-bottom:2px;
+  font-family:'Outfit',sans-serif; font-weight:800; font-size:1.08rem; line-height:1.25;
+  letter-spacing:-.01em; color:var(--natal-tinta);
+}
+html[data-natal] .natal-hero__btn{
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--lime); color:var(--dark-900);
+  font-family:'Outfit',sans-serif; font-weight:700; font-size:15.5px;
+  padding:16px 32px; border-radius:999px; text-decoration:none;
+  box-shadow:0 8px 28px rgba(140,160,30,.4);
+  transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,background .25s;
+}
+html[data-natal] .natal-hero__btn:hover{
+  background:var(--lime-light); transform:translateY(-2px);
+  box-shadow:0 14px 40px rgba(140,160,30,.5);
+}
+html[data-natal] .natal-hero__btn svg{ width:17px; height:17px; transition:transform .25s }
+html[data-natal] .natal-hero__btn:hover svg{ transform:translateX(4px) }
+html[data-natal] .natal-hero__btn:focus-visible{ outline:2px solid var(--natal-tinta); outline-offset:3px }
+
+@keyframes natalHeroIn{
+  from{ opacity:0; transform:translateY(18px) }
+  to{ opacity:1; transform:none }
+}
+
+/* O cartão de números continua subindo sobre a base da hero; o branco que
+   fecha o vão abaixo dele já vem do site. */
+
+/* Mesmos pontos de quebra da hero original da home. */
+@media (max-height:820px) and (min-width:1025px){
+  html[data-natal] .natal-hero{ min-height:520px; height:calc(100vh - 198px); max-height:620px }
+  html[data-natal] .natal-hero__inner{ padding:20px 32px 96px }
+  html[data-natal] .natal-hero__title{ font-size:clamp(38px,4.6vw,60px); margin-bottom:12px }
+  html[data-natal] .natal-hero__sub{ margin-bottom:18px }
+  html[data-natal] .natal-hero__gift{ margin-bottom:18px; padding:11px 16px 11px 11px }
+  html[data-natal] .natal-hero__kicker{ margin-bottom:12px }
+}
+@media (max-width:1024px){
+  html[data-natal] .natal-hero{ min-height:560px; max-height:660px }
+  html[data-natal] .natal-hero__inner{ padding:28px 24px 84px }
+  /* coluna de texto estreita: o cartão do presente não encosta na fotografia */
+  html[data-natal] .natal-hero__text{ max-width:340px }
+  html[data-natal] .natal-hero__person{ height:82%; left:72% }
+  html[data-natal] .natal-hero__gift{ max-width:340px }
+}
+/* Celular: texto em cima, fotografia embaixo, com o fundo em retrato. */
+@media (max-width:760px){
+  html[data-natal] .natal-hero{
+    height:auto; min-height:0; max-height:none;
+    background-image:url(/assets/images/natal/natal-hero-bg-mobile.webp);
+    background-position:100% 100%;
+    /* a foto vem antes do texto no HTML (no computador ela é absoluta);
+       aqui as duas entram no fluxo, então a ordem é dada pelo flex */
+    display:flex; flex-direction:column;
+  }
+  html[data-natal] .natal-hero__inner{
+    order:1; display:block; width:100%;
+    height:auto; min-height:0; padding:34px 22px 0;
+  }
+  html[data-natal] .natal-hero__text{ max-width:100% }
+  html[data-natal] .natal-hero__title{ font-size:clamp(40px,12.4vw,58px); margin-bottom:12px }
+  html[data-natal] .natal-hero__sub{ max-width:270px; margin-bottom:18px; font-size:1rem }
+  html[data-natal] .natal-hero__gift{ max-width:100%; margin-bottom:18px; padding:12px 14px 12px 12px; gap:12px; background:#fffdf8 }
+  html[data-natal] .natal-hero__gift::before{ width:42px; height:42px; background-size:24px }
+  html[data-natal] .natal-hero__gift strong{ font-size:1rem }
+  html[data-natal] .natal-hero__gift p{ font-size:.86rem }
+  html[data-natal] .natal-hero__btn{ font-size:15px; padding:15px 28px }
+  /* A fotografia fica à esquerda, com a árvore aparecendo atrás, à direita
+     (como nas capas verticais). Abaixo dos braços cruzados o recorte da foto
+     é irregular (as abas do jaleco); o cartão de números sobe por cima
+     dessa faixa: 14% da altura da foto = 0,22 × a largura dela. */
+  html[data-natal]{ --natal-foto-w:min(60vw,250px) }
+  html[data-natal] .natal-hero__person{
+    order:2; position:relative; left:auto; bottom:auto; transform:none;
+    display:block; height:auto; width:var(--natal-foto-w); margin:26px 0 0 4vw;
+  }
+  html[data-natal] .stats-card-wrap{ margin-top:calc(var(--natal-foto-w) * -0.22) }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   6. AVISOS DO PRESENTE
+   Parágrafos que já estão no HTML com o atributo hidden (catálogo da
+   home, página do curso e carrinho). Só aparecem com o tema ligado.
+   ─────────────────────────────────────────────────────────────── */
+html[data-natal] .natal-presente{
+  display:flex; align-items:center; gap:12px; text-align:left;
+  padding:11px 18px 11px 11px; border-radius:16px;
+  background:var(--natal-creme); border:1px solid #f0dcb4;
+  color:#3d4a3f; font-size:.9rem; line-height:1.45;
+}
+html[data-natal] .natal-presente::before{
+  content:''; flex:none; width:38px; height:38px; border-radius:11px;
+  background:#fde7e4 var(--natal-ico-presente) center/22px no-repeat;
+}
+html[data-natal] .natal-presente > span{ text-wrap:pretty }
+html[data-natal] .natal-presente strong{ color:var(--natal-tinta); font-weight:700; white-space:nowrap }
+html[data-natal] .natal-presente strong:first-child{ color:#a51822 }
+html[data-natal] .natal-presente--catalogo{
+  display:inline-flex; max-width:690px; margin:20px auto 0; font-size:.95rem;
+}
+html[data-natal] .natal-presente--catalogo > span{ text-wrap:balance }
+html[data-natal] .natal-presente--produto{ align-self:flex-start; max-width:470px; margin:2px 0 0 }
+html[data-natal] .lp-hero.is-owned .natal-presente{ display:none }   /* já tem o curso */
+html[data-natal] .natal-presente--carrinho{ margin:18px 0 0; font-size:.84rem; padding:10px 14px 10px 10px }
+html[data-natal] .natal-presente--carrinho::before{ width:34px; height:34px; background-size:20px }
+
+/* ───────────────────────────────────────────────────────────────
+   7. ENFEITES ESPALHADOS
+   De leve: estrelinha dourada nos títulos de seção, três bolas
+   penduradas do header no canto de cima das páginas e luzes no rodapé.
+   ─────────────────────────────────────────────────────────────── */
+/* Títulos de seção: os dois tracinhos viram estrelas. */
+html[data-natal] .section-eyebrow::before,
+html[data-natal] .section-eyebrow::after{
+  width:12px; height:12px; border-radius:0; opacity:1;
+  background:var(--natal-estrela) center/contain no-repeat;
+}
+
+/* Bolas penduradas no canto direito, logo abaixo do header (os fios saem
+   de trás dele). Ficam no topo da página e somem com a rolagem.
+   Não entram onde o canto já está ocupado: na home (é o lugar da árvore),
+   na Allaser News (título da revista) e no post que tem imagem no topo. */
+html[data-natal]:not([data-natal-home]) #main-content{ position:relative }
+html[data-natal]:not([data-natal-home]) #main-content::before{
+  content:''; position:absolute; z-index:3; top:0; right:max(18px,3.5vw);
+  width:112px; height:112px; pointer-events:none;
+  background:var(--natal-bolas) 0 0 / contain no-repeat;
+}
+html[data-natal] #main-content.news::before,
+html[data-natal] #main-content:has(> .article-hero)::before{ display:none }
+@media (max-width:900px){
+  html[data-natal]:not([data-natal-home]) #main-content::before{ width:78px; height:78px; right:10px }
+}
+
+/* Rodapé: o mesmo cordão de luzes, aceso sobre o fundo escuro. */
+html[data-natal] .footer::after{
+  content:''; position:absolute; left:0; right:0; top:2px; height:30px;
+  pointer-events:none;
+  background:var(--natal-cordao) 50% 0 repeat-x, var(--natal-brilho) 50% -2px repeat-x;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   8. ETIQUETA DE PRÉVIA
+   Só aparece quando o tema foi ligado pelo painel /natal ou por
+   ?natal=on. Com o Natal no ar para todos (data-natal="live"), não.
+   ─────────────────────────────────────────────────────────────── */
+.natal-flag{ display:none }
+html[data-natal="preview"] .natal-flag{
+  position:fixed; left:14px; bottom:14px; z-index:9999;
+  display:flex; align-items:center; gap:9px;
+  background:#17391f; color:#fff; border:1px solid var(--lime);
+  font-family:'Outfit',sans-serif; font-size:.72rem; font-weight:700;
+  padding:8px 13px; border-radius:999px;
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+}
+html[data-natal="preview"] .natal-flag b{ color:var(--lime) }
+html[data-natal="preview"] .natal-flag span{ color:#c9d3c5; font-weight:500 }
+html[data-natal="preview"] .natal-flag a{
+  color:#fff; text-decoration:underline; text-underline-offset:2px;
+}
+@media (max-width:600px){
+  html[data-natal="preview"] .natal-flag{ left:10px; bottom:10px; font-size:.64rem; padding:6px 10px; gap:7px }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   9. MOVIMENTO REDUZIDO
+   ─────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  html[data-natal] .header::before{ animation:none; opacity:.7 }
+  html[data-natal] .natal-hero__text{ animation:none }
+  html[data-natal] .natal-hero__btn,
+  html[data-natal] .natal-hero__btn svg{ transition:none }
+}

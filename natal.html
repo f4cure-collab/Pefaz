@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prévia do tema de Natal — uso interno</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f4a2c">
+<link rel="icon" href="/assets/images/favicon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  /* Painel interno da prévia do tema de Natal.
+     Esta página NÃO carrega o tema: ela só liga e desliga o cookie que o
+     /assets/natal.js lê nas páginas do site. Mesmo painel da ALLBLACK
+     (black-friday.html), na identidade clara do Natal. */
+  :root{
+    --fundo:#fbeadb; --cartao:#fffdf8; --linha:#ead9bd;
+    --pinho:#1f4a2c; --lima:#c9dc44; --vermelho:#c3212b;
+    --texto:#17211d; --apagado:#6b7468;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    background:
+      radial-gradient(ellipse 70% 420px at 50% 0,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+      var(--fundo);
+    color:var(--texto);
+    min-height:100vh;min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    padding:36px 20px;line-height:1.55;
+  }
+  .painel{width:100%;max-width:440px;text-align:center}
+
+  .tag{
+    display:inline-block;border:1px solid rgba(195,33,43,.4);color:#a51822;
+    font-family:'Outfit',sans-serif;font-size:.66rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;margin-bottom:18px;
+  }
+  h1{
+    font-family:'Outfit',sans-serif;font-size:clamp(1.6rem,6vw,2rem);font-weight:800;
+    line-height:1.15;letter-spacing:-.02em;margin-bottom:10px;
+  }
+  h1 em{color:#73821d;font-style:normal}
+  .lead{color:var(--apagado);font-size:.95rem;margin-bottom:26px}
+  .lead strong{color:var(--texto);font-weight:700}
+
+  /* estado atual */
+  .estado{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Outfit',sans-serif;font-weight:700;font-size:.95rem;
+    margin-bottom:16px;
+  }
+  .luz{width:10px;height:10px;border-radius:50%;background:#c9c2b3;flex:none;transition:all .2s}
+  body[data-previa="on"] .luz{background:#3d9a4d;box-shadow:0 0 0 4px rgba(61,154,77,.2)}
+  body[data-previa="on"] .estado{color:var(--pinho)}
+  body[data-previa="off"] .estado{color:var(--apagado)}
+
+  /* botões */
+  .botao{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;min-height:58px;padding:16px 24px;border-radius:16px;
+    font-family:'Outfit',sans-serif;font-size:1.06rem;font-weight:700;
+    text-decoration:none;cursor:pointer;border:1.5px solid transparent;
+    transition:transform .18s,box-shadow .18s,background .18s,border-color .18s,color .18s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .botao:focus-visible{outline:2px solid var(--pinho);outline-offset:3px}
+  .botao:active{transform:scale(.985)}
+
+  /* o botão único: desligada -> convida a ligar (cheio);
+                    ligada    -> permite desligar (contorno) */
+  .botao--chave{
+    background:var(--pinho);color:#fff;
+    box-shadow:0 10px 30px rgba(31,74,44,.28);
+  }
+  .botao--chave:hover{background:#17391f}
+  body[data-previa="on"] .botao--chave{
+    background:transparent;color:var(--texto);border-color:#cdbf9f;box-shadow:none;
+  }
+  body[data-previa="on"] .botao--chave:hover{border-color:var(--vermelho);color:#a51822}
+
+  .botao--abrir{background:var(--lima);color:var(--texto);margin-top:12px}
+  .botao--abrir:hover{background:#d8ec5a;box-shadow:0 10px 28px rgba(140,160,30,.3)}
+  .botao--abrir svg{width:18px;height:18px;flex:none}
+
+  .dica{color:var(--apagado);font-size:.84rem;margin-top:10px;min-height:1.3em}
+  .dica b{color:var(--texto);font-weight:700}
+  .aviso{
+    margin-top:14px;padding:12px 14px;border-radius:12px;text-align:left;
+    background:#fdeae7;border:1px solid rgba(195,33,43,.35);
+    color:#7d1219;font-size:.86rem;
+  }
+
+  /* páginas */
+  .paginas{margin-top:30px;padding-top:24px;border-top:1px solid var(--linha)}
+  .paginas__titulo{
+    font-family:'Outfit',sans-serif;font-size:.7rem;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--apagado);margin-bottom:14px;
+  }
+  .paginas ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .paginas a{
+    display:inline-block;padding:9px 14px;border-radius:999px;
+    background:var(--cartao);border:1px solid var(--linha);
+    color:#3d4a3f;text-decoration:none;font-size:.84rem;font-weight:600;
+    transition:border-color .18s,color .18s;
+  }
+  .paginas a:hover{border-color:var(--pinho);color:var(--pinho)}
+  .paginas a:focus-visible{outline:2px solid var(--pinho);outline-offset:2px}
+
+  .rodape{color:#8a8f84;font-size:.78rem;margin-top:26px}
+
+  @media (prefers-reduced-motion:reduce){
+    .botao,.luz,.paginas a{transition:none}
+  }
+</style>
+</head>
+<body data-previa="off">
+<main class="painel">
+
+  <span class="tag">Uso interno</span>
+  <h1>Prévia do tema <em>de Natal</em></h1>
+  <p class="lead">
+    Liga o tema de Natal <strong>só neste navegador</strong>.
+    Para quem visita o site, nada muda.
+  </p>
+
+  <div class="estado" role="status" aria-live="polite">
+    <span class="luz" aria-hidden="true"></span>
+    <span id="estadoTxt">Prévia desligada</span>
+  </div>
+
+  <!-- Um botão só: liga quando está desligada, desliga quando está ligada. -->
+  <button type="button" class="botao botao--chave" id="chave" aria-pressed="false">Ligar prévia</button>
+
+  <!-- Abre o site em outra aba, no modo em que a prévia estiver. -->
+  <a class="botao botao--abrir" id="abrir" href="/" target="_blank" rel="noopener">
+    Abrir o site
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+  </a>
+  <p class="dica" id="dica">Abre em outra aba, no site normal.</p>
+
+  <p class="aviso" id="semCookie" hidden>
+    Este navegador está bloqueando cookies, então a prévia não consegue
+    ligar. Libere os cookies para allaser.com.br ou tente em outro navegador.
+  </p>
+  <noscript><p class="aviso">Esta página precisa de JavaScript para ligar a prévia.</p></noscript>
+
+  <nav class="paginas" aria-label="Abrir direto em uma página">
+    <p class="paginas__titulo">Ou abrir direto em uma página</p>
+    <ul>
+      <li><a href="/" target="_blank" rel="noopener">Home</a></li>
+      <li><a href="/#cursos-home" target="_blank" rel="noopener">Cursos</a></li>
+      <li><a href="/lps/generico?slug=start-laser" target="_blank" rel="noopener">Página de um curso</a></li>
+      <li><a href="/carrinho" target="_blank" rel="noopener">Carrinho</a></li>
+      <li><a href="/sobre" target="_blank" rel="noopener">Quem Somos</a></li>
+      <li><a href="/sobre-o-laser" target="_blank" rel="noopener">Sobre o Laser</a></li>
+      <li><a href="/encontre" target="_blank" rel="noopener">Encontre um Profissional</a></li>
+      <li><a href="/blog" target="_blank" rel="noopener">Blog</a></li>
+      <li><a href="/blog/a-revolucao-da-fotobiomodulacao-quando-a-luz-virou-medicina" target="_blank" rel="noopener">Um post do blog</a></li>
+      <li><a href="/allasernews/" target="_blank" rel="noopener">Allaser News</a></li>
+      <li><a href="/allasernews/setembro2026" target="_blank" rel="noopener">Revista de setembro</a></li>
+      <li><a href="/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a></li>
+    </ul>
+  </nav>
+
+  <p class="rodape">Abas do site que já estavam abertas mudam ao recarregar a página.</p>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // Mesmo cookie que /assets/natal.js lê nas páginas do site
+  // (o nome tem que ser igual nos dois; ver o comentário de lá).
+  var COOKIE = 'allaser_natal_preview';
+
+  function ligada() {
+    return document.cookie.indexOf(COOKIE + '=1') !== -1;
+  }
+  function grava(on) {
+    var exp = on ? new Date(Date.now() + 2592000000).toUTCString()   // 30 dias
+                 : 'Thu, 01 Jan 1970 00:00:00 GMT';
+    document.cookie = COOKIE + '=' + (on ? '1' : '') +
+      ';expires=' + exp + ';path=/;SameSite=Lax';
+  }
+
+  var chave = document.getElementById('chave');
+  var estadoTxt = document.getElementById('estadoTxt');
+  var dica = document.getElementById('dica');
+  var semCookie = document.getElementById('semCookie');
+
+  function pinta() {
+    var on = ligada();
+    document.body.setAttribute('data-previa', on ? 'on' : 'off');
+    chave.textContent = on ? 'Desligar prévia' : 'Ligar prévia';
+    chave.setAttribute('aria-pressed', on ? 'true' : 'false');
+    estadoTxt.textContent = on ? 'Prévia ligada neste navegador' : 'Prévia desligada';
+    dica.innerHTML = on
+      ? 'Abre em outra aba, já no <b>tema de Natal</b>.'
+      : 'Abre em outra aba, no <b>site normal</b>, como o público vê.';
+  }
+
+  // ?natal=on / ?natal=off no endereço também valem. Aplica uma vez e limpa
+  // o endereço: sem isso, recarregar a página desfaria o que a pessoa
+  // acabou de escolher no botão.
+  var m = /[?&]natal=(on|off)(&|$)/.exec(window.location.search || '');
+  if (m) {
+    grava(m[1] === 'on');
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', window.location.pathname);
+    }
+  }
+
+  chave.addEventListener('click', function () {
+    var quero = !ligada();
+    grava(quero);
+    semCookie.hidden = !(quero && !ligada());   // pediu pra ligar e não ligou
+    pinta();
+  });
+
+  // Se a prévia for desligada pela etiqueta dentro do site, em outra aba,
+  // este painel acompanha quando a pessoa volta pra cá.
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) pinta();
+  });
+  window.addEventListener('pageshow', pinta);
+
+  pinta();
+})();
+</script>
+</body>
+</html>
